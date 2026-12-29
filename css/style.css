@@ -42,7 +42,7 @@
 }
 
 /* MOBILE */
-@media (pointer: coarse) {
+@media (pointer: coarse), (max-width: 991.98px) {
   .nav-item {
     margin-bottom: 5px;
   }
@@ -53,10 +53,6 @@
     padding: 20px 20px 20px 20px;
     position: relative;
     z-index: -2;
-  }
-
-  body {
-    overflow-x: hidden !important;
   }
 
   .text {
@@ -83,6 +79,13 @@
   }
 }
 
+/* Celular deitado: o banner fica mais baixo, então o texto sobe menos */
+@media (min-width: 576px) and (max-width: 767.98px) {
+  .text {
+    margin-top: -140px !important;
+  }
+}
+
 .mb-4 {
   margin-bottom: 0 !important;
 }
@@ -91,9 +94,16 @@
   font-family: Poppins, sans-serif;
 }
 
+/* Corta os elementos decorativos que passam da largura da tela */
+html {
+  overflow-x: hidden;
+}
+
 body {
+  position: relative;
   background-color: var(--black);
-  overflow-x: hidden !important;
+  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .h1 {
@@ -494,6 +504,24 @@ form select:focus,
 form textarea:focus {
   outline: none;
   border-color: var(--orange) !important;
+}
+
+.form-trap {
+  position: absolute;
+  left: -9999px;
+}
+
+.contact-status {
+  color: var(--white);
+  margin: 15px 0 0 0;
+}
+
+.contact-status:empty {
+  display: none;
+}
+
+.contact-status a {
+  color: var(--orange);
 }
 
 .bar {

@@ -1,4 +1,6 @@
 document.addEventListener('DOMContentLoaded', function() {
-    var myModal = new bootstrap.Modal(document.getElementById('welcomeModal'));
+    var modalElement = document.getElementById('welcomeModal');
+    if (!modalElement) return; // O aviso está comentado no HTML
+    var myModal = new bootstrap.Modal(modalElement);
     myModal.show();
   });
