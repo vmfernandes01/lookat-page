@@ -1,8 +1,6 @@
 // Envio do formulário de contato por email.
-// Cole entre as aspas a URL do App da Web do Google Apps Script (termina em /exec).
-// Se ficar vazia: o formulário em inglês abre o WhatsApp com a mensagem pronta
-// e o formulário em português continua usando o Formspree.
-var CONTACT_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxDpx-zKIkevqpFIcUVV7zHZxcafD3WahmT4AGSz2A6dvcJ47SClEQFyM86A5UmpLHR/exec';
+// A URL do Google Apps Script fica no action do formulário, em index.html e ptbr.html.
+// Ao mudar este arquivo, troque o ?v= dele nas duas páginas: o navegador guarda a versão antiga por 31 dias.
 var CONTACT_WHATSAPP = '5519998746047';
 
 document.addEventListener('DOMContentLoaded', function () {
@@ -14,14 +12,12 @@ document.addEventListener('DOMContentLoaded', function () {
     sending: 'Enviando sua mensagem...',
     sent: 'Mensagem enviada. Vamos responder no email que você informou.',
     error: 'Não foi possível enviar sua mensagem. ',
-    whatsapp: 'Enviar pelo WhatsApp',
-    opened: 'Se o WhatsApp não abriu, use este link: '
+    whatsapp: 'Enviar pelo WhatsApp'
   } : {
     sending: 'Sending your message...',
     sent: 'Message sent. We will reply to the email you entered.',
     error: 'Your message could not be sent. ',
-    whatsapp: 'Send it on WhatsApp',
-    opened: 'If WhatsApp did not open, use this link: '
+    whatsapp: 'Send it on WhatsApp'
   };
   var status = document.getElementById('contact-status');
   var button = form.querySelector('button');
@@ -44,14 +40,6 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   form.addEventListener('submit', function (event) {
-    if (!CONTACT_ENDPOINT) {
-      if (form.hasAttribute('action')) return; // Segue o envio normal do formulário
-      event.preventDefault();
-      window.open(whatsappUrl(), '_blank');
-      showWhatsappLink(text.opened);
-      return;
-    }
-
     event.preventDefault();
     if (button.disabled) return;
     button.disabled = true;
@@ -60,7 +48,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var data = new URLSearchParams(new FormData(form));
     data.append('page', location.pathname);
 
-    fetch(CONTACT_ENDPOINT, { method: 'POST', body: data })
+    fetch(form.getAttribute('action'), { method: 'POST', body: data })
       .then(function (response) { return response.json(); })
       .then(function (result) {
         if (!result.ok) throw new Error(result.error);
