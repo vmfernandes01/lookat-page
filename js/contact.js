@@ -46,6 +46,7 @@ document.addEventListener('DOMContentLoaded', function () {
     status.textContent = text.sending;
 
     var data = new URLSearchParams(new FormData(form));
+    data.delete('_gotcha'); // O preenchimento automático pode completar este campo e o script descartaria um contato real
     data.append('page', location.pathname);
 
     fetch(form.getAttribute('action'), { method: 'POST', body: data })
