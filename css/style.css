@@ -506,6 +506,141 @@ form textarea:focus {
   border-color: var(--orange) !important;
 }
 
+/* Números do topo em 2x2 no celular e no tablet */
+@media (max-width: 991.98px) {
+  .numbers-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 0 !important;
+  }
+
+  .numbers-grid > .mycard {
+    width: auto;
+    margin: 0 !important;
+    padding: 16px !important;
+  }
+
+  .numbers-grid .row {
+    flex-direction: column;
+    align-items: flex-start !important;
+    margin: 0;
+  }
+
+  .numbers-grid .col-8,
+  .numbers-grid .col-4 {
+    width: 100%;
+    padding: 0;
+  }
+
+  .numbers-grid .col-4 {
+    order: -1;
+    margin-bottom: 12px;
+    line-height: 0;
+  }
+
+  .numbers-grid .col-4 span {
+    width: 32px;
+    height: 32px;
+  }
+
+  .numbers-grid p {
+    font-size: 12px;
+    margin-bottom: 2px;
+  }
+
+  .numbers-grid .margin {
+    font-size: 14px;
+  }
+
+  .numbers-grid .value {
+    font-size: 24px;
+    margin: 8px 0 0;
+  }
+}
+
+/* Serviços em scroll lateral no celular */
+@media (max-width: 767.98px) {
+  .services-scroll {
+    display: flex;
+    gap: 14px;
+    width: auto;
+    max-width: none;
+    margin: 24px -12px 0;
+    padding: 0 24px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 24px;
+    scrollbar-width: none;
+  }
+
+  .services-scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  .services-scroll > .row {
+    display: contents;
+  }
+
+  .services-scroll .services-mycard,
+  .services-scroll .gradient-mycard {
+    flex: 0 0 290px;
+    margin: 0 !important;
+    padding: 0 12px;
+    scroll-snap-align: start;
+  }
+}
+
+.choice-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 1rem;
+}
+
+.choice-group legend {
+  float: none;
+  font-size: 1rem;
+  color: var(--grey);
+  margin-bottom: 8px;
+}
+
+.choice {
+  position: relative;
+  flex: 1;
+}
+
+.choice input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.choice span {
+  display: block;
+  padding: 10px;
+  border: 1px solid var(--input-border);
+  border-radius: 50px;
+  background-color: var(--input-bg);
+  color: var(--white);
+  text-align: center;
+}
+
+.choice input:checked + span {
+  border-color: var(--orange);
+  background-color: #6B2700;
+}
+
+.choice input:focus-visible + span {
+  outline: 2px solid var(--white);
+  outline-offset: 2px;
+}
+
 .site-footer {
   padding: 50px 15px 25px;
   text-align: center;

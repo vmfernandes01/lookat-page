@@ -23,8 +23,11 @@ document.addEventListener('DOMContentLoaded', function () {
   var button = form.querySelector('button');
 
   function whatsappUrl() {
-    var lines = ['name', 'email', 'company', 'csite', 'message'].map(function (id) {
-      return form.querySelector('label[for="' + id + '"]').textContent + ': ' + form.elements[id].value;
+    var lines = [];
+    ['name', 'email', 'company', 'csite', 'message'].forEach(function (id) {
+      if (!form.elements[id]) return; // Os campos mudam entre as páginas em inglês e português
+      var label = form.querySelector('label[for="' + id + '"], #' + id + '-label');
+      lines.push(label.textContent + ': ' + form.elements[id].value);
     });
     return 'https://wa.me/' + CONTACT_WHATSAPP + '?text=' + encodeURIComponent(lines.join('\n'));
   }
