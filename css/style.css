@@ -506,6 +506,23 @@ form textarea:focus {
   border-color: var(--orange) !important;
 }
 
+.site-footer {
+  padding: 50px 15px 25px;
+  text-align: center;
+  color: var(--grey);
+}
+
+.site-footer a {
+  display: inline-block;
+  padding: 10px;
+  color: var(--white);
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  color: var(--orange);
+}
+
 .form-trap {
   position: absolute;
   left: -9999px;
